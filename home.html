@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Home - Folder Data App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo-sm">FD</div>
+    <h2>Folder Data</h2>
+  </div>
+
+  <nav class="nav">
+    <a id="dashboardLink" class="nav-item active" onclick="goHome()">Dashboard</a>
+    <div id="cardNavList"></div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="btn ghost" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="main">
+  <header class="topbar">
+    <div class="search">
+      <input id="search" placeholder="Search cards or folders..." oninput="filterCards()" />
+    </div>
+    <div class="top-actions">
+      <button id="deleteCardBtn" class="btn ghost hidden" onclick="confirmDeleteCard()">Delete Card</button> 
+      <button class="btn primary" onclick="openCreateCard()">+ New Card</button>
+    </div>
+  </header>
+
+  <section class="content">
+    <h3 class="section-title">Cards</h3>
+    <div id="cardsGrid" class="grid"></div>
+  </section>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-panel">
+    <h4>Create new card</h4>
+    <input id="newCardName" placeholder="Card name (e.g., CLZS)" />
+    <div class="modal-actions">
+      <button class="btn primary" onclick="createCard()">Create</button>
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmCardDeleteModal" class="modal hidden">
+  <div class="modal-panel">
+    <h4>Confirm Deletion</h4>
+    <p class="muted small">Are you sure you want to delete this card and all its folders/files? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="deleteCard()">Yes, Delete</button>
+      <button class="btn ghost" onclick="closeConfirmCardDeleteModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
